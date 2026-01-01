@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SwiftTail — Sign up (POC)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <a class="brand" href="index.html" aria-label="SwiftTail home">
+          <span class="brand-mark">ST</span>
+          <span>
+            SwiftTail
+            <div class="brand-sub">EMILY UI proof-of-concept</div>
+          </span>
+        </a>
+
+        <nav class="navlinks" aria-label="Primary">
+          <a href="index.html">Emily Chat</a>
+          <a href="#" aria-disabled="true">Empty Legs</a>
+          <a href="#" aria-disabled="true">How it Works</a>
+          <a href="#" aria-disabled="true">Support</a>
+        </nav>
+
+        <div class="nav-cta">
+          <a class="btn ghost" href="signin.html">Sign in</a>
+          <a class="btn" href="signup.html">Sign up</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth">
+    <div class="container">
+      <section class="card auth-card" aria-label="Sign up">
+        <div class="card-h">
+          <div>
+            <h1 class="auth-title">Create your account</h1>
+            <p class="auth-note">Save your trip requests and reuse traveler preferences.</p>
+          </div>
+          <span class="badge">POC</span>
+        </div>
+        <div class="card-body">
+          <form class="form">
+            <div class="row2">
+              <label>
+                First name
+                <input type="text" placeholder="Alex" />
+              </label>
+              <label>
+                Last name
+                <input type="text" placeholder="Johnson" />
+              </label>
+            </div>
+
+            <label>
+              U.S. mobile number
+              <input type="tel" placeholder="(212) 555-0123" />
+              <div class="help">In the real build: validate + SMS verify.</div>
+            </label>
+
+            <label>
+              Email
+              <input type="email" placeholder="name@company.com" />
+            </label>
+
+            <div class="row2">
+              <label>
+                Password
+                <input type="password" placeholder="••••••••" />
+              </label>
+              <label>
+                Confirm password
+                <input type="password" placeholder="••••••••" />
+              </label>
+            </div>
+
+            <div class="check">
+              <input id="tos" type="checkbox" />
+              <label for="tos" style="gap:4px; margin:0; color:var(--text); font-weight:800;">
+                I agree to the Terms &amp; Privacy (demo)
+                <span class="help" style="margin:0;">You’ll add your real legal links here.</span>
+              </label>
+            </div>
+
+            <button class="btn" type="button">Create account (demo)</button>
+            <div class="help">No backend in this POC. Your dev will wire account creation + auth.</div>
+
+            <hr class="sep" />
+            <div class="help">
+              Already have an account? <a href="signin.html" style="text-decoration: underline;">Sign in</a>.
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

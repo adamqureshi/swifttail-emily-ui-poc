@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SwiftTail — EMILY (UI POC)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <a class="brand" href="index.html" aria-label="SwiftTail home">
+          <span class="brand-mark">ST</span>
+          <span>
+            SwiftTail
+            <div class="brand-sub">EMILY UI proof-of-concept</div>
+          </span>
+        </a>
+
+        <nav class="navlinks" aria-label="Primary">
+          <a href="index.html">Emily Chat</a>
+          <a href="#" aria-disabled="true" title="Placeholder in POC">Empty Legs</a>
+          <a href="#" aria-disabled="true" title="Placeholder in POC">How it Works</a>
+          <a href="#" aria-disabled="true" title="Placeholder in POC">Support</a>
+        </nav>
+
+        <div class="nav-cta">
+          <a class="btn ghost" href="signin.html">Sign in</a>
+          <a class="btn" href="signup.html">Sign up</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div class="grid">
+
+        <!-- Left rail -->
+        <aside class="sidebar">
+          <div class="card">
+            <div class="card-h">
+              <div>
+                <div class="card-title">Navigation</div>
+                <div class="card-sub">Keep it simple for the MVP.</div>
+              </div>
+              <span class="badge">USA focus</span>
+            </div>
+            <div class="card-body">
+              <div class="side-list">
+                <a class="side-item" href="#chat">
+                  <span class="side-dot" aria-hidden="true"></span>
+                  <div>
+                    <h4>New Trip</h4>
+                    <p>Start a private flight request with Emily.</p>
+                  </div>
+                </a>
+                <a class="side-item" href="#lead">
+                  <span class="side-dot" aria-hidden="true"></span>
+                  <div>
+                    <h4>Lead Qualification</h4>
+                    <p>Collect contact + budget and confirm intent.</p>
+                  </div>
+                </a>
+                <a class="side-item" href="#trip">
+                  <span class="side-dot" aria-hidden="true"></span>
+                  <div>
+                    <h4>Trip Details</h4>
+                    <p>Route, dates, pax, aircraft class, notes.</p>
+                  </div>
+                </a>
+                <a class="side-item" href="#packet">
+                  <span class="side-dot" aria-hidden="true"></span>
+                  <div>
+                    <h4>Broker Packet</h4>
+                    <p>One clean summary you can send to brokers.</p>
+                  </div>
+                </a>
+              </div>
+
+              <hr class="sep" />
+              <div class="help">
+                <strong>POC note:</strong> buttons and inputs are static in this demo. Your dev will wire up chat, validation, and broker handoff.
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Chat -->
+        <section id="chat" class="card chat" aria-label="Emily chat">
+          <div class="chat-hero">
+            <h1>EMILY — your AI Private Flight Advisor</h1>
+            <p>
+              Tell Emily your trip details and she’ll help estimate options and prepare a request you can send to a licensed charter broker for booking.
+            </p>
+
+            <div class="chips" aria-label="Quick start">
+              <button class="chip" type="button">Get a price estimate</button>
+              <button class="chip" type="button">Request quotes to book</button>
+              <button class="chip" type="button">Business trip</button>
+              <button class="chip" type="button">Leisure getaway</button>
+              <button class="chip" type="button">Multi-city</button>
+              <button class="chip" type="button">Flying with pets</button>
+            </div>
+          </div>
+
+          <div class="chat-scroll" role="log" aria-live="polite">
+            <div class="msg">
+              <div class="avatar em" aria-hidden="true">E</div>
+              <div>
+                <div class="bubble">
+                  Hi — I’m <strong>Emily</strong>. I’ll collect your trip details, share a rough price range, and generate a clean request you can send to brokers for live quotes.
+                  <div class="meta">Emily • 10:02 AM</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="msg">
+              <div class="avatar em" aria-hidden="true">E</div>
+              <div>
+                <div class="bubble">
+                  Is this trip for <strong>business</strong> or <strong>leisure</strong>?
+                  <div class="meta">Emily • 10:02 AM</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="msg user">
+              <div>
+                <div class="bubble">
+                  Business. NYC to Miami next month. 4 passengers.
+                  <div class="meta">You • 10:03 AM</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="msg">
+              <div class="avatar em" aria-hidden="true">E</div>
+              <div>
+                <div class="bubble">
+                  Great. A few quick details so I can recommend the best aircraft class:
+                  <ul style="margin:8px 0 0 18px; padding:0;">
+                    <li>One-way or round trip?</li>
+                    <li>Departure date + time window?</li>
+                    <li>Any flexibility on times?</li>
+                  </ul>
+                  <div class="meta">Emily • 10:03 AM</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="msg user">
+              <div>
+                <div class="bubble">
+                  Round trip. Depart Jan 18 (morning), return Jan 21 (evening). ±2 hours flexible.
+                  <div class="meta">You • 10:04 AM</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="msg">
+              <div class="avatar em" aria-hidden="true">E</div>
+              <div>
+                <div class="bubble">
+                  Perfect. Last step — I’ll need a U.S. mobile number to send your request summary and connect you with brokers.
+                  <div class="meta">Emily • 10:04 AM</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-input" aria-label="Chat input">
+            <div class="input-row">
+              <input class="textbox" type="text" placeholder="Message Emily… (demo UI only)" aria-label="Message" />
+              <button class="btn" type="button">Send</button>
+            </div>
+            <div class="help" style="margin-top:8px;">
+              Tip: in the real build, show a summary + ask for contact only after the user sees value.
+            </div>
+          </div>
+        </section>
+
+        <!-- Right rail: Lead + Trip -->
+        <aside>
+          <!-- Lead capture card -->
+          <section id="lead" class="card" aria-label="Lead qualification">
+            <div class="card-h">
+              <div>
+                <div class="card-title">Lead Qualification</div>
+                <div class="card-sub">Collect contact + budget (USA phone required).</div>
+              </div>
+              <span class="badge">Step 1</span>
+            </div>
+            <div class="card-body">
+              <form class="form">
+                <div class="row2">
+                  <label>
+                    Full name
+                    <input type="text" placeholder="Alex Johnson" />
+                  </label>
+                  <label>
+                    Traveler type
+                    <select>
+                      <option>Business</option>
+                      <option>Leisure</option>
+                      <option>Event</option>
+                      <option>Other</option>
+                    </select>
+                  </label>
+                </div>
+
+                <label>
+                  U.S. mobile number (required)
+                  <input type="tel" placeholder="(212) 555-0123" />
+                  <div class="help">In the real build: validate + SMS verify.</div>
+                </label>
+
+                <label>
+                  Email (optional)
+                  <input type="email" placeholder="name@company.com" />
+                </label>
+
+                <div class="row2">
+                  <label>
+                    Budget comfort (rough)
+                    <select>
+                      <option>$10k–$25k</option>
+                      <option>$25k–$50k</option>
+                      <option>$50k+</option>
+                      <option>Under $10k</option>
+                      <option>Not sure</option>
+                    </select>
+                  </label>
+                  <label>
+                    How soon?
+                    <select>
+                      <option>Next 30 days</option>
+                      <option>1–3 months</option>
+                      <option>3+ months</option>
+                      <option>Just exploring</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="check">
+                  <input id="consent" type="checkbox" />
+                  <label for="consent" style="gap:4px; margin:0; color:var(--text); font-weight:800;">
+                    I agree to be contacted about this flight request
+                    <span class="help" style="margin:0;">SwiftTail and partner brokers may reach out by call/text/email. Msg &amp; data rates may apply.</span>
+                  </label>
+                </div>
+
+                <button class="btn" type="button">Save lead (demo)</button>
+                <div class="help">Your dev will connect this to your CRM / broker workflow.</div>
+              </form>
+            </div>
+          </section>
+
+          <!-- Trip details card -->
+          <section id="trip" class="card" style="margin-top:16px;" aria-label="Trip details">
+            <div class="card-h">
+              <div>
+                <div class="card-title">Trip Details</div>
+                <div class="card-sub">The minimum info brokers need for quotes.</div>
+              </div>
+              <span class="badge">Step 2</span>
+            </div>
+            <div class="card-body">
+              <form class="form">
+                <div class="row2">
+                  <label>
+                    From (airport or city)
+                    <input type="text" placeholder="NYC / Teterboro (TEB)" />
+                  </label>
+                  <label>
+                    To (airport or city)
+                    <input type="text" placeholder="Miami / Opa-locka (OPF)" />
+                  </label>
+                </div>
+
+                <div class="row2">
+                  <label>
+                    Trip type
+                    <select>
+                      <option>Round trip</option>
+                      <option>One-way</option>
+                      <option>Multi-city</option>
+                    </select>
+                  </label>
+                  <label>
+                    Passengers
+                    <select>
+                      <option>1</option><option>2</option><option>3</option><option>4</option>
+                      <option>5</option><option>6</option><option>7</option><option>8+</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="row2">
+                  <label>
+                    Depart date
+                    <input type="date" />
+                  </label>
+                  <label>
+                    Depart time window
+                    <select>
+                      <option>Morning</option>
+                      <option>Midday</option>
+                      <option>Evening</option>
+                      <option>Flexible</option>
+                      <option>Arrive by a specific time</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="row2">
+                  <label>
+                    Return date (if round trip)
+                    <input type="date" />
+                  </label>
+                  <label>
+                    Return time window
+                    <select>
+                      <option>Evening</option>
+                      <option>Morning</option>
+                      <option>Midday</option>
+                      <option>Flexible</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="row2">
+                  <label>
+                    Flexibility
+                    <select>
+                      <option>Exact times</option>
+                      <option>± 2 hours</option>
+                      <option>± 1 day</option>
+                      <option>Very flexible</option>
+                    </select>
+                  </label>
+                  <label>
+                    Aircraft preference
+                    <select>
+                      <option>Recommend best fit</option>
+                      <option>Light jet (4–7)</option>
+                      <option>Midsize (6–8)</option>
+                      <option>Super midsize (8–10)</option>
+                      <option>Large cabin (10+)</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="row2">
+                  <label>
+                    Baggage
+                    <select>
+                      <option>Standard</option>
+                      <option>Extra (golf / skis)</option>
+                      <option>Lots of luggage</option>
+                    </select>
+                  </label>
+                  <label>
+                    Pets
+                    <select>
+                      <option>No</option>
+                      <option>Yes</option>
+                      <option>Service animal</option>
+                    </select>
+                  </label>
+                </div>
+
+                <label>
+                  Notes for the broker (optional)
+                  <textarea placeholder="Catering preferences, onboard Wi‑Fi needed, meeting schedule, preferred airports, etc."></textarea>
+                </label>
+
+                <button class="btn" type="button">Save trip (demo)</button>
+              </form>
+            </div>
+          </section>
+
+          <!-- Broker packet preview -->
+          <section id="packet" class="card" style="margin-top:16px;" aria-label="Broker packet">
+            <div class="card-h">
+              <div>
+                <div class="card-title">Broker Trip Packet (Preview)</div>
+                <div class="card-sub">What you send to brokers — clean, consistent, copy/paste ready.</div>
+              </div>
+              <span class="badge">Step 3</span>
+            </div>
+            <div class="card-body">
+              <div class="packet">
+                <pre>
+SWIFTTail — Qualified Lead (POC)
+
+CONTACT
+- Name: Alex Johnson
+- Phone (US): (212) 555-0123
+- Email: alex@company.com
+- Trip purpose: Business
+- Budget comfort: $25k–$50k
+- Timing: Next 30 days
+
+ITINERARY
+- Trip type: Round trip
+- Route: NYC (TEB) → Miami (OPF)
+- Depart: Jan 18 (Morning) | Flex: ±2 hours
+- Return: Jan 21 (Evening) | Flex: ±2 hours
+- Pax: 4
+
+AIRCRAFT
+- Preference: Recommend best fit
+- Priorities: Best value + Wi‑Fi
+
+NOTES
+- Catering: Light breakfast + coffee
+- Ground transport: Not requested
+
+NEXT STEP
+Please respond with available aircraft options and firm quotes.
+                </pre>
+              </div>
+
+              <div class="help" style="margin-top:10px;">
+                In the real build, this packet should be auto-generated from form + chat data and sent to your broker channel (email/CRM/API).
+              </div>
+              <div style="display:flex; gap:10px; margin-top:12px;">
+                <button class="btn ghost" type="button">Copy packet (demo)</button>
+                <button class="btn" type="button">Send to brokers (demo)</button>
+              </div>
+
+              <div class="footer">
+                SwiftTail is a technology platform. It does not sell air transportation or operate aircraft. Final quotes and booking are handled by licensed charter brokers and operators.
+              </div>
+            </div>
+          </section>
+
+        </aside>
+
+      </div>
+
+      <div class="footer" style="margin-top:18px;">
+        <span class="mini">POC UI only</span>
+        <span class="mini">•</span>
+        <span class="mini">Grayscale / contrast-first</span>
+        <span class="mini">•</span>
+        <span class="mini">Mobile responsive</span>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

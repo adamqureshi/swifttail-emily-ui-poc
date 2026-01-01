@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SwiftTail — Sign in (POC)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <a class="brand" href="index.html" aria-label="SwiftTail home">
+          <span class="brand-mark">ST</span>
+          <span>
+            SwiftTail
+            <div class="brand-sub">EMILY UI proof-of-concept</div>
+          </span>
+        </a>
+
+        <nav class="navlinks" aria-label="Primary">
+          <a href="index.html">Emily Chat</a>
+          <a href="#" aria-disabled="true">Empty Legs</a>
+          <a href="#" aria-disabled="true">How it Works</a>
+          <a href="#" aria-disabled="true">Support</a>
+        </nav>
+
+        <div class="nav-cta">
+          <a class="btn ghost" href="signin.html">Sign in</a>
+          <a class="btn" href="signup.html">Sign up</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth">
+    <div class="container">
+      <section class="card auth-card" aria-label="Sign in">
+        <div class="card-h">
+          <div>
+            <h1 class="auth-title">Sign in</h1>
+            <p class="auth-note">Access your requests and continue with Emily.</p>
+          </div>
+          <span class="badge">POC</span>
+        </div>
+        <div class="card-body">
+          <form class="form">
+            <label>
+              Email
+              <input type="email" placeholder="name@company.com" />
+            </label>
+            <label>
+              Password
+              <input type="password" placeholder="••••••••" />
+            </label>
+
+            <button class="btn" type="button">Sign in (demo)</button>
+            <div class="help">No backend in this POC. Your dev will wire auth + sessions.</div>
+
+            <hr class="sep" />
+            <div class="help">
+              New here? <a href="signup.html" style="text-decoration: underline;">Create an account</a>.
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
